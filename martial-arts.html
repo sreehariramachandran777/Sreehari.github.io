@@ -21,7 +21,7 @@ section{padding-block:64px;border-top:1px solid #2b2b2b}h2{font-size:2.2rem;marg
 .timeline{border-left:1px solid #b59146;padding-left:28px}.timeline p{color:#d8d0bf;max-width:70ch}
 footer{background:#050505;padding-block:56px;border-top:1px solid #2b2b2b}footer h2{margin-bottom:12px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-block:44px}.grid{grid-template-columns:1fr}.photo{box-shadow:10px 10px 0 #b59146}}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery figure{background:#171717;border:1px solid #2e2a20;border-radius:16px;overflow:hidden}.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.gallery figcaption{padding:12px 16px;color:#d8d0bf;font-size:.9rem}@media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.gallery{columns:3;column-gap:16px}.gallery figure{background:#171717;border:1px solid #2e2a20;border-radius:16px;overflow:hidden;margin:0 0 16px;break-inside:avoid;cursor:zoom-in}.gallery img{width:100%;height:auto;display:block}.gallery figcaption{padding:12px 16px;color:#d8d0bf;font-size:.9rem}@media(max-width:760px){.gallery{columns:1}}#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;place-items:center;z-index:20;padding:18px}#lightbox.open{display:grid}#lightbox img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:12px}
 </style></head><body>
 <nav><div class="w"><b>Sreehari Ramachandran</b><div><a href="index.html">Accounting Portfolio</a><a href="#disciplines">Disciplines</a><a href="#gallery">Gallery</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
 <header class="w hero"><div><p class="kicker">MMA Trainer | Martial Arts Coach</p><h1>Discipline.<br>Strength.<br>Respect.</h1>
@@ -49,4 +49,10 @@ footer{background:#050505;padding-block:56px;border-top:1px solid #2b2b2b}footer
 <p>Email: <a href="mailto:sreehariramachandran777@gmail.com">sreehariramachandran777@gmail.com</a></p>
 <p>UAE: <a href="tel:+971588004282">+971 58 800 4282</a></p>
 <p>India: <a href="tel:+919961033034">+91 99610 33034</a></p>
-</div></footer></body></html>
+</div></footer><div id="lightbox" role="dialog" aria-label="Photo viewer"><img alt="Enlarged photo"></div>
+<script>
+const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
+document.querySelectorAll('.gallery img,.photo').forEach(img=>{img.addEventListener('click',()=>{lbi.src=img.src;lb.classList.add('open')})});
+lb.addEventListener('click',()=>{lb.classList.remove('open');lbi.removeAttribute('src')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script></body></html>
